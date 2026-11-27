@@ -1,0 +1,8 @@
+# Python >= 3.11 (tomllib). Tested with Python 3.14 and the versions below.
+numpy>=1.26        # tested 2.4.0
+scipy>=1.11        # tested 1.18.0
+matplotlib>=3.8    # tested 3.11.1
+pandas>=2.0        # tested 3.0.5
+astropy>=6.0       # tested 8.0.1
+aplpy>=2.1         # tested 2.2.1 (HST overlays)
+extinction>=0.4.6  # tested 0.4.8 (reddening of the model SED)

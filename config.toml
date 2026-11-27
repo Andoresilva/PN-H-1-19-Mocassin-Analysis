@@ -1,0 +1,65 @@
+# Configuration of plot_mocassin.py for the Final model of PN H 1-19.
+# Relative paths are resolved with respect to this file.
+
+[paths]
+model_dir = "model"        # MOCASSIN run directory (input/ and output/)
+obs_dir   = "obs_data"
+out_dir   = "results"
+
+[object]
+name        = "PN H 1-19"
+distance_pc = 9000.0       # adopted distance of the Final model (dissertation, Sec. 5.3)
+ra_deg      = 262.51065    # sky position assigned to the model grid centre
+dec_deg     = -27.98836
+hbeta_obs   = 1.2e-11      # extinction-corrected H-beta flux (erg cm-2 s-1), Acker et al. (1991)
+
+[model]
+# Rotation applied to the cubes before projecting along the x axis (degrees).
+# The orientation of the Final model is already built into the density grid.
+inclination_deg = [0.0, 0.0, 0.0]
+
+[linemaps]
+wavelengths = [4861.0, 5008.0, 6585.0, 4686.0, 6718.0, 5877.0]   # as listed in plot.in
+labels      = ["Hβ 4861", "[O III] 5007", "[N II] 6584", "He II 4686", "[S II] 6717", "He I 5876"]
+
+[lines]
+obs_file    = "h1-19-obsdata-corrErr.dat"
+tolerance_A = 3.0              # maximum distance for the line cross-match
+blends      = [7318.0, 7330.0] # summed model components (as used in the dissertation)
+
+[hst]
+# HST/WFPC2 images (proposal 9356, PI A. Zijlstra)
+halpha_file      = "PN_H1-19-restricted.fits"   # F656N cutout
+oiii_file        = "HST-H1-19-OIII.fits"        # F502N
+center_ra_deg    = 262.51065
+center_dec_deg   = -27.98837
+width_arcsec     = 3.5
+height_arcsec    = 2.0
+halpha_levels    = [0.05e33, 0.1e33, 0.2e33, 0.5e33, 0.7e33, 0.9e33, 1.0e33]  # model map units
+halpha_vmin      = 0.005
+halpha_vmax      = 2.0
+oiii_levels_frac = [0.05, 0.1, 0.5, 0.9]  # fractions of the model map peak
+oiii_vmin        = 0.1
+oiii_vmax        = 100.0
+
+[sed]
+spitzer_lr   = "spitzer-h1-19.tbl"   # Spitzer/IRS low resolution (CASSIS)
+spitzer_hr   = "h119_high_full.tbl"  # Spitzer/IRS high resolution (CASSIS)
+eso_spectrum = "ADP.2024-01-25T13_41_50.285.fits"  # VLT/FORS2, 097.D-0024(A)
+eso_rescale  = 1.3984719378419999    # slit-loss correction R_I (dissertation, Eq. 4.5)
+eso_wiener_size = 10                 # smoothing window of the FORS2 spectrum
+central_source_scale = 0.8           # correction for the limited range/resolution of the atmosphere
+a_v = 3.85                           # A_V = 3.32 E(B-V), E(B-V) = 1.16 from DECaPS (Zucker et al. 2025)
+r_v = 3.32
+xlim = [0.018690881310410183, 248.64037117680854]   # micron
+ylim = [1.4675411748992377e-05, 170.0818375923806]  # Jy
+
+[sed.vizier]
+cache_file    = "PN+H1-19_radius_5.fits"
+target        = "PN+H1-19"
+radius_arcsec = 5
+min_wavelength_um = 5.0              # shorter wavelengths are contaminated by field stars
+catalogs = ["II/298/fis", "J/ApJS/267/37/table5", "II/125/main",
+            "J/ApJS/254/33/table1", "J/AJ/115/1989/table3"]
+exclude_filters = ["Gaia:G", "Johnson:K", ":=2.17um", ":=1.65um", "Johnson:H",
+                   ":=1.250um", "Johnson:J"]
