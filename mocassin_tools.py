@@ -391,6 +391,7 @@ def to_markdown(df, floatfmt='.3f'):
     def fmt(v):
         return f'{v:{floatfmt}}' if isinstance(v, (float, np.floating)) else str(v)
     lines = ['| ' + ' | '.join(df.columns) + ' |',
-             '|' + '|'.join(':---' if df[c].dtype == object else '---:' for c in df.columns) + '|']
+             '|' + '|'.join('---:' if pd.api.types.is_numeric_dtype(df[c]) else ':---'
+                            for c in df.columns) + '|']
     lines += ['| ' + ' | '.join(fmt(v) for v in row) + ' |' for row in df.itertuples(index=False)]
     return '\n'.join(lines) + '\n'
